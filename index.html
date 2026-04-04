@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <h1 id="main-title" class="animate-pop">¡Feliz Cumpleaños, Sol de mi vida! ☀️</h1>
+        <p class="subtitle">A tu perido del mes le salio un orsuelo y un tic nervisos haciendo esto. Gozalo</p>
+        <div class="laugh-counter">Risas aseguradas: <span id="count">0</span></div>
+    </header>
+    <main class="container">        
+        <section id="video-gallery" class="section">
+        <h2 class="section-title">🏆 El Salón de la Fama (o de la infamia)</h2>
+        <div class="grid-videos">            
+            <div class="video-card animate-slide">
+                <video controls 
+                        src="multimedia/cutemalandra.mp4" 
+                        poster="multimedia/meme1.png">
+                </video>
+                <div class="video-info">
+                    <p>La que me enseñó que los tatuajes se periquean... 💉</p>
+                </div>
+            </div>
+            <div class="video-card animate-slide" style="animation-delay: 0.2s;">
+                <video controls 
+                        src="multimedia/miniñaconplata.mp4" 
+                        poster="multimedia/meme2.png">
+                </video>
+                <div class="video-info">
+                    <p>Mi niña Millonaria con un dólar y mucha fe 💸</p>
+                </div>
+            </div>
+            <div class="video-card animate-slide" style="animation-delay: 0.4s;">
+                <video controls 
+                        src="multimedia/wenoella.mp4" 
+                        poster="multimedia/meme3.png">
+                </video>
+                <div class="video-info">
+                    <p>Weno ella... 🎀</p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <section id="interactive-game" class="section-magic">
+            <h2>⚠️ ¿Te atreves a presionar el botón?</h2>
+            <div class="button-wrapper">
+                <button id="magic-button">¡PROHIBIDO HACER CLIC! 🚫</button>
+            </div>
+            <div id="custom-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span id="close-modal">&times;</span>
+                    <h2 class="tiktok-title">🎊 ¡TE DIJE QUE NO! 🎊</h2>
+                    <p class="tiktok-desc">Pero yo se que no me paras bola... asi que mira esto:</p>                    
+                    <div class="video-surprise-container">
+                        <video id="surprise-video" src="multimedia/luzdemivida.mp4" controls></video>
+                    </div>                    
+                    <p class="funny-text">¡Feliz cumpleaños a la persona que más energia tiene! ❤️</p>
+                </div>
+            </div>
+        </section>
+    </main>
+<footer>
+    <p>Hecho con ❤️ para mi Solecito</p>    
+    <div class="easter-egg-container" id="easter-egg-area">
+        <p class="russian-text-hidden" id="secret-message">
+            Даже не говоря о том, что ты стал для меня особенным человеком с нашей первой встречи. Нас связывают не только события; нас связывает также...
+        </p>
+        <p id="my-signature" class="signature hidden">Con amor, Ponquesito, Mariandry o como me llames en tus sueños 😘💋</p>        
+        <button id="reveal-btn" class="hidden">✨ Revelar secreto ✨</button>
+    </div>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>
