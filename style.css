@@ -27,11 +27,9 @@ body {
     margin-bottom: 15px;
     text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
     line-height: 1.2;
-
-    text-align: center;   /* 👈 suficiente */
+    text-align: center;
 }
 
-/* Estilo para el Contador de Risas */
 .laugh-counter {
     background: rgba(255, 255, 255, 0.2);
     padding: 10px 25px;
@@ -46,7 +44,7 @@ body {
 
 #count {
     display: inline-block;
-    color: #ffd700; /* Dorado para que resalte */
+    color: #ffd700;
     font-size: 1.5rem;
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     margin-left: 5px;
@@ -62,7 +60,6 @@ body {
     padding: 0 25px;
 }
 
-/* MARCO ESTILO POLAROID CON ANIMACIÓN */
 .video-card {
     background: white;
     border-radius: 15px;
@@ -72,7 +69,7 @@ body {
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     width: 100%;
     margin: 0 auto;
-    opacity: 0; /* Empieza invisible para la animación de entrada */
+    opacity: 0;
     animation: slideUp 0.8s ease forwards;
 }
 
@@ -85,7 +82,6 @@ video {
     width: 100%;
     height: auto; 
     object-fit: contain;
-    
     display: block;
     background-color: #000;
 }
@@ -99,39 +95,14 @@ video {
     line-height: 1.3;
 }
 
-/* --- SECCIÓN BOTÓN MÁGICO (CORREGIDO PARA CENTRADO) --- */
+/* --- SECCIÓN BOTÓN MÁGICO --- */
 .section {
-    text-align: center; /* ¡CLAVE! Centra los elementos inline-block como el botón */
+    text-align: center;
     margin: 60px auto;
     max-width: 600px;
     padding: 0 20px;
 }
-/* --- ESTILO DEL MANGO PIXELADO (ESTÁTICO Y TEMBLOROSO) --- */
-.mango-pixel {
-    position: fixed;
-    z-index: -1; /* Detrás de todo el contenido */
-    width: 50px;
-    height: 50px;
-    background-image: url('multimedia/mango.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    pointer-events: none;
-    opacity: 0.6; /* Un poco más transparente para que no sature visualmente */
-    
-    /* Aplicamos la animación de temblor */
-    /* Usamos 'both' para que el navegador respete el tamaño que le damos por JS */
-    animation: shakeMango 0.3s infinite ease-in-out;
-}
 
-/* Animación de Temblor */
-@keyframes shakeMango {
-    0% { transform: translate(0, 0) rotate(0deg) scale(var(--ms, 1)); }
-    20% { transform: translate(-2px, 1px) rotate(-1deg) scale(var(--ms, 1)); }
-    40% { transform: translate(-2px, -1px) rotate(1deg) scale(var(--ms, 1)); }
-    60% { transform: translate(2px, 1px) rotate(-1deg) scale(var(--ms, 1)); }
-    80% { transform: translate(2px, -1px) rotate(1deg) scale(var(--ms, 1)); }
-    100% { transform: translate(0, 0) rotate(0deg) scale(var(--ms, 1)); }
-}
 #magic-button {
     background-color: #6a11cb;
     color: white;
@@ -143,14 +114,11 @@ video {
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
-
-    display: block;          /* 👈 CAMBIO CLAVE */
-    margin: 40px auto;       /* 👈 CENTRADO REAL */
-
+    display: block;
+    margin: 40px auto;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-
 
 #magic-button:hover {
     background-color: #2575fc;
@@ -158,36 +126,33 @@ video {
     box-shadow: 0 12px 25px rgba(37, 117, 252, 0.5);
 }
 
-/* --- MODAL ESTILO TIKTOK (CORREGIDO PARA SCROLL Y VISIBILIDAD) --- */
+/* --- MODAL ESTILO TIKTOK (CORREGIDO) --- */
 .hidden { display: none !important; }
 
 .modal {
     position: fixed;
     z-index: 5000;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%;
     background: rgba(0,0,0,0.95);
-    
-    /* CAMBIO CLAVE: Quitamos Flexbox centrado y activamos scroll nativo */
-    display: block; /* O flex, pero sin align-items: center */
-    overflow-y: auto; /* Permite scroll vertical si el contenido es largo */
-    padding: 40px 0; /* Espacio arriba y abajo para que respire en móviles */
+    display: flex; /* Usamos Flex para centrar el contenido */
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
 }
 
 .modal-content {
     background: transparent;
-    padding: 10px;
-    max-width: 400px;
-    width: 90%;
+    width: 100%;
+    max-width:400px; /* Ancho de un teléfono real */
     text-align: center;
     position: relative;
-    
-    /* CAMBIO CLAVE: Centrado horizontal y vertical con márgenes automáticos */
-    margin: auto; /* Centra horizontalmente y verticalmente si display es block */
-    /* Si el modal sigue viéndose arriba en PC, puedes usar: margin: 10vh auto; */
+    margin: auto;
 }
 
-/* Forzamos el centrado vertical dentro del modal-content si el video es alto */
 .modal-content h2.tiktok-title,
 .modal-content p.tiktok-desc {
     margin-bottom: 10px;
@@ -197,24 +162,48 @@ video {
 
 #surprise-video {
     width: 100%;
-    height: 70vh; /* Formato vertical TikTok un poco más corto para dejar aire */
+    /* RELACIÓN DE ASPECTO TIKTOK 9:16 */
+    aspect-ratio: 9 / 16; 
     object-fit: cover; 
     border-radius: 20px;
-    margin-bottom: 20px;
     border: 3px solid #6a11cb;
     box-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
     background: #000;
+    display: block;
+    margin: 0 auto 15px auto;
 }
 
 #close-modal {
     position: absolute;
-    top: -25px; /* Lo subimos un poco para que no tape el título */
-    right: -10px;
-    font-size: 40px;
+    top: -40px;
+    right: 0;
+    font-size: 35px;
     cursor: pointer;
     color: #fff;
     z-index: 100;
-    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* --- ELEMENTOS FLOTANTES --- */
+.mango-pixel {
+    position: fixed;
+    z-index: -1;
+    width: 50px;
+    height: 50px;
+    background-image: url('multimedia/mango.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.6;
+    animation: shakeMango 0.3s infinite ease-in-out;
+}
+
+@keyframes shakeMango {
+    0% { transform: translate(0, 0) rotate(0deg) scale(var(--ms, 1)); }
+    20% { transform: translate(-2px, 1px) rotate(-1deg) scale(var(--ms, 1)); }
+    40% { transform: translate(-2px, -1px) rotate(1deg) scale(var(--ms, 1)); }
+    60% { transform: translate(2px, 1px) rotate(-1deg) scale(var(--ms, 1)); }
+    80% { transform: translate(2px, -1px) rotate(1deg) scale(var(--ms, 1)); }
+    100% { transform: translate(0, 0) rotate(0deg) scale(var(--ms, 1)); }
 }
 
 /* --- ANIMACIONES --- */
@@ -230,13 +219,11 @@ video {
 }
 
 .funny-text {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: #eee;
     animation: tiktokPulse 1.5s infinite;
-    padding-bottom: 20px; /* Aire al final */
 }
 
-/* EFECTOS DE LLUVIA */
 .falling-element {
     position: fixed;
     top: -60px;
@@ -263,145 +250,68 @@ video {
     100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
 }
 
+/* --- FOOTER Y FIRMA --- */
 footer {
     text-align: center;
     padding: 40px;
     color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
 }
 
-/* --- AJUSTES PARA MÓVILES (Media Queries) --- */
+.signature {
+    margin-top: 15px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #fff;
+    opacity: 0;
+    display: none;
+    transition: opacity 1.5s ease;
+}
+
+.signature.show {
+    display: block !important;
+    opacity: 1;
+}
+
+/* --- MEDIA QUERIES (SOLO PARA AJUSTES DE REJILLA) --- */
 @media (max-width: 480px) {
-    /* Ajustamos el Hero para que no ocupe tanto espacio */
-    .hero {
-        padding: 40px 15px;
-    }
-
-    /* Reducimos el ancho mínimo de las columnas para que quepan bien */
-    .grid-videos {
-        grid-template-columns: 1fr; /* Una sola columna en móviles */
-        gap: 20px;
-        padding: 0 15px;
-    }
-
-    /* Ajustamos las tarjetas Polaroid */
-    .video-card {
-        max-width: 100%; /* Que use todo el ancho disponible */
-        border-width: 5px; /* Bordes más finos para ganar espacio */
-    }
-
-    /* ¡IMPORTANTE! Ajuste de altura del video para que no se corte el texto */
-    video {
-        height: 300px; /* Altura más razonable para pantallas cortas */
-    }
-
-    .video-card p {
-        font-size: 0.85rem;
-        padding: 10px;
-    }
-
-    /* Ajuste del Modal para que el video no tape el texto */
-    #surprise-video {
-        height: 55vh; /* Bajamos la altura del video sorpresa */
-    }
-
-    .modal-content {
-        width: 95%;
-        padding: 5px;
-    }
-
-    #magic-button {
-        width: 100%; /* Botón ancho para que sea fácil de tocar */
-        font-size: 1.1rem;
-        padding: 15px 20px;
-    }
+    .hero { padding: 40px 15px; }
+    .grid-videos { grid-template-columns: 1fr; padding: 0 15px; }
+    .video-card { border-width: 5px; }
+    video { height: 280px; }
+    
+    /* En pantallas muy pequeñas, bajamos un poco el tamaño del modal */
+    .modal-content { max-width: 300px; }
+    #magic-button { width: 100%; font-size: 1.1rem; }
 }
 
 /* --- RASTRO DE LIRIOS --- */
 .lirio-trail {
     position: absolute;
-    width: 25px; /* Tamaño del lirio del cursor */
+    width: 25px;
     height: 25px;
-    background-image: url('multimedia/lirios.png'); /* Misma imagen que usas para la lluvia */
+    background-image: url('multimedia/lirios.png');
     background-size: contain;
     background-repeat: no-repeat;
-    pointer-events: none; /* Crucial para que no bloquee los clics */
+    pointer-events: none;
     z-index: 10000;
     animation: fadeOutLirio 0.8s forwards ease-out;
 }
 
-/* Contenedor del mensaje secreto */
-.easter-egg-container {
-    margin-top: 20px;
-    padding: 15px;
-    cursor: help;
+@keyframes fadeOutLirio {
+    0% { opacity: 1; transform: scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: scale(0.5) translateY(-20px) rotate(45deg); }
 }
 
-/* Texto casi invisible */
+/* --- MENSAJE SECRETO --- */
 .russian-text-hidden {
-    color: rgba(255, 255, 255, 0.03); /* Casi transparente */
+    color: rgba(255, 255, 255, 0.03);
     transition: all 0.5s ease;
     font-style: italic;
-    user-select: none; /* Evita que lo seleccione por error */
 }
 
-/* Al pasar el mouse, se ve un poquito (pista) */
-.easter-egg-container:hover .russian-text-hidden {
-    color: rgba(255, 255, 255, 0.2);
-    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
-}
-
-/* Cuando se revela, el estilo cambia totalmente */
 .russian-text-hidden.revealed {
-    color: #ffd700 !important; /* Dorado */
+    color: #ffd700 !important;
     text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
     font-size: 1.1rem;
-    user-select: text;
-    animation: fadeInUp 1s forwards;
-}
-
-/* Botón de revelar con estilo mágico */
-#reveal-btn {
-    background: linear-gradient(45deg, #ffd700, #ffae00);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 20px;
-    color: #6a11cb;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
-    transition: transform 0.3s;
-}
-
-#reveal-btn:hover {
-    transform: scale(1.1);
-}
-
-@keyframes fadeOutLirio {
-    0% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.5) translateY(-20px) rotate(45deg);
-    }
-}
-
-.signature {
-    margin-top: 15px;
-    font-family: 'Georgia', serif; /* O una fuente cursiva que te guste */
-    font-style: italic;
-    font-size: 1.2rem;
-    color: #000;
-    opacity: 0;
-    transition: opacity 1.5s ease; /* Aparece más lento que el mensaje para dar efecto */
-}
-
-/* Cuando se revela el secreto, la firma aparece */
-.signature.show {
-    display: block !important;
-    opacity: 1;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 }
