@@ -181,3 +181,53 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- MENSAJE EN CONSOLA ---
     console.log("%c¡Oye! No deberías estar husmeando el código... ¡mejor ve a ver los videos! 😂", "color: #6a11cb; font-size: 20px; font-weight: bold;");
 });
+function lanzarConfetiCuatroEsquinas() {
+    const duracion = 3 * 1000; // 3 segundos de fiesta
+    const animacionEnd = Date.now() + duracion;
+
+    const interval = setInterval(function() {
+        const timeLeft = animacionEnd - Date.now();
+
+        if (timeLeft <= 0) {
+            return clearInterval(interval);
+        }
+
+        const particleCount = 40 * (timeLeft / duracion);
+        
+        // 1. Esquina Inferior Izquierda (Hacia arriba)
+        confetti({
+            particleCount,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 1 }
+        });
+        
+        // 2. Esquina Inferior Derecha (Hacia arriba)
+        confetti({
+            particleCount,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 1 }
+        });
+
+        // 3. Esquina Superior Izquierda (Hacia abajo)
+        confetti({
+            particleCount,
+            angle: 300,
+            spread: 55,
+            origin: { x: 0, y: 0 }
+        });
+
+        // 4. Esquina Superior Derecha (Hacia abajo)
+        confetti({
+            particleCount,
+            angle: 240,
+            spread: 55,
+            origin: { x: 1, y: 0 }
+        });
+
+    }, 250);
+}
+
+// Se activa al cargar la página
+window.onload = lanzarConfetiCuatroEsquinas;
